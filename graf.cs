@@ -235,6 +235,64 @@ namespace liste_2026_3_9a
 
             return rez;
         }
+
+        public string Prim(int poc)
+        {
+            if ((poc < 0) || (poc >= Cvor.Length))
+                return "Ne postoji taj cvor";
+
+            string rez = "";
+            long zbir = 0;
+            long[] T = new long[Cvor.Length];
+            int[] P = new int[Cvor.Length];
+            int[] Od = new int[Cvor.Length];
+
+            for (int i = 0; i < Cvor.Length; i++)
+            {
+                T[i] = long.MaxValue;
+                P[i] = 0;
+                Od[i] = -1;
+            }
+
+            T[poc] = 0;
+
+            for (int i = 0; i < Cvor.Length; i++)
+            {
+                long min = long.MaxValue;
+                int c = -1;
+
+                for (int j = 0; j < Cvor.Length; j++)
+                {
+                    if ((P[j] == 0) && (T[j] < min))
+                    {
+                        min = T[j];
+                        c = j;
+                    }
+                }
+
+                if (c == -1) return "Graf nije povezan";
+
+                P[c] = 1;
+
+                if (c != poc)
+                {
+                    rez += $"Grana {Cvor[Od[c]]} - {Cvor[c]} Tezina: {T[c]}\n";
+                    zbir += T[c];
+                }
+
+                foreach (grana k in grane[c])
+                {
+                    if ((P[k.cvor] == 0) && (k.tezina < T[k.cvor]))
+                    {
+                        T[k.cvor] = k.tezina;
+                        Od[k.cvor] = c;
+                    }
+                }
+            }
+
+            rez += $"Ukupna tezina: {zbir}";
+            return rez;
+        }
         public void Kruskal()
         {
             List<grana_t> svi = new List<grana_t>();

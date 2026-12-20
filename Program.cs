@@ -28,6 +28,7 @@ namespace liste_2026_3_9a
                 Console.WriteLine("9. Belman Ford ");
                 Console.WriteLine("10. Kruskal ");
                 Console.WriteLine("11. Dajkstra ");
+                Console.WriteLine("12. Prim ");
                 Console.WriteLine("0. Kraj ");
                 Console.WriteLine(" ");
                 izbor = Convert.ToInt32(Console.ReadLine());
@@ -76,6 +77,18 @@ namespace liste_2026_3_9a
                             Console.WriteLine("Unesite pocetni cvor");
                             int pocetak = Convert.ToInt32(Console.ReadLine());
                             Console.WriteLine(Prvi.Dajkstra(pocetak));
+                        }
+                        break;
+                    case 12:
+                        if (Prvi == null)
+                            Console.WriteLine("Prvo unesite ili ucitajte graf");
+                        else if (!graf_m.usmeren(Prvi))
+                            Console.WriteLine("Graf mora biti neusmeren");
+                        else
+                        {
+                            Console.WriteLine("Unesite pocetni cvor");
+                            int start = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine(Prvi.Prim(start));
                         }
                         break;
                     default:
